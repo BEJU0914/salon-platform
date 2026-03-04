@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Before / After 写真作成</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #5dc1cf;
+  --primary-light: #e8f7f9;
+  --bg: #ffffff;
+  --bg-card: #f8f9fa;
+  --bg-dark: #2c2c2c;
+  --text: #333333;
+  --text-light: #888888;
+  --border: #e0e0e0;
+  --header-bg: #2c2c2c;
+  --header-text: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* === BRAND THEMES === */
+/* SSIN STUDIO - Modern / Cyan */
+body.theme-ssin {
+  --primary: #5dc1cf;
+  --primary-light: #e8f7f9;
+  --bg: #ffffff;
+  --bg-card: #f8f9fa;
+  --bg-dark: #2c2c2c;
+  --text: #333333;
+  --text-light: #888888;
+  --border: #e0e0e0;
+  --header-bg: #2c2c2c;
+  --header-text: #ffffff;
+}
+
+/* most eyes - Black/White / Pink */
+body.theme-most {
+  --primary: #f78da7;
+  --primary-light: #fff0f4;
+  --bg: #ffffff;
+  --bg-card: #fafafa;
+  --bg-dark: #1a1a1a;
+  --text: #1a1a1a;
+  --text-light: #777777;
+  --border: #e8e8e8;
+  --header-bg: #1a1a1a;
+  --header-text: #ffffff;
+}
+
+/* LUMISS - Light / Luminous */
+body.theme-lumiss {
+  --primary: #c9a96e;
+  --primary-light: #faf6ef;
+  --bg: #fdfcfa;
+  --bg-card: #f9f7f3;
+  --bg-dark: #3a3530;
+  --text: #3a3530;
+  --text-light: #9a9590;
+  --border: #e8e2d8;
+  --header-bg: #3a3530;
+  --header-text: #f5efe5;
+}
+
+.app-header {
+  background: var(--header-bg);
+  padding: 16px 20px;
+  text-align: center;
+  transition: background 0.4s;
+}
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--header-text);
+}
+.app-header p {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.container { max-width: 540px; margin: 0 auto; padding: 20px; }
+
+/* Brand Selector */
+.brand-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.brand-btn {
+  flex: 1;
+  padding: 12px 8px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+.brand-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+.brand-btn:hover { border-color: var(--primary); }
+
+/* Upload Section - Vertical */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.upload-box {
+  background: var(--bg-card);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  overflow: hidden;
+  position: relative;
+}
+.upload-box:hover { border-color: var(--primary); }
+.upload-box.has-image { border-style: solid; border-color: var(--primary); }
+.upload-box img {
+  width: 100%; height: 100%; object-fit: cover;
+  position: absolute; top: 0; left: 0;
+}
+.upload-box .overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+}
+.upload-box.has-image .overlay:hover { opacity: 1; }
+.upload-label {
+  font-size: 11px; color: var(--primary); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  position: relative; z-index: 1; margin-bottom: 4px;
+}
+.upload-icon {
+  font-size: 28px; color: var(--border); margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.upload-text {
+  font-size: 12px; color: var(--text-light);
+  position: relative; z-index: 1;
+}
+
+/* Settings */
+.settings {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.setting-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.setting-row:last-child { margin-bottom: 0; }
+.setting-label {
+  font-size: 12px; color: var(--text-light);
+  min-width: 65px; font-weight: 500;
+}
+.setting-input { flex: 1; }
+select, input[type="text"] {
+  width: 100%; padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  appearance: none; -webkit-appearance: none;
+  transition: border-color 0.3s;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+select:focus, input:focus { outline: none; border-color: var(--primary); }
+
+/* Generate Button */
+.generate-btn {
+  width: 100%; padding: 14px;
+  background: var(--primary);
+  border: none; border-radius: 12px;
+  color: #fff; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  letter-spacing: 1px;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.generate-btn:disabled {
+  background: var(--border);
+  cursor: not-allowed; transform: none; box-shadow: none;
+}
+
+/* Preview */
+.preview-section { margin-top: 24px; display: none; }
+.preview-section.visible { display: block; }
+.preview-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px;
+}
+.preview-title {
+  font-size: 13px; color: var(--text-light);
+  margin-bottom: 12px; text-align: center;
+  font-weight: 500; letter-spacing: 1px;
+}
+.preview-canvas-wrap { text-align: center; }
+.preview-canvas-wrap canvas {
+  max-width: 100%; border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Aftercare Section */
+.aftercare-section {
+  margin-top: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: none;
+}
+.aftercare-section.visible { display: block; }
+.aftercare-title {
+  font-size: 15px; font-weight: 700;
+  color: var(--text); margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+  letter-spacing: 1px;
+}
+.aftercare-category {
+  font-size: 13px; font-weight: 700;
+  color: var(--primary); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.aftercare-list {
+  list-style: none; margin-bottom: 16px;
+}
+.aftercare-list li {
+  font-size: 13px; color: var(--text);
+  padding: 6px 0; padding-left: 16px;
+  position: relative; line-height: 1.6;
+}
+.aftercare-list li::before {
+  content: ''; position: absolute; left: 0; top: 12px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--primary);
+}
+
+/* Product Cards */
+.product-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.product-card {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px;
+  transition: border-color 0.3s;
+}
+.product-card:hover { border-color: var(--primary); }
+.product-icon {
+  width: 40px; height: 40px;
+  background: var(--primary-light);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.product-info { flex: 1; }
+.product-name {
+  font-size: 13px; font-weight: 700; color: var(--text);
+  margin-bottom: 2px;
+}
+.product-desc { font-size: 11px; color: var(--text-light); line-height: 1.5; }
+.product-price {
+  text-align: right; flex-shrink: 0;
+}
+.product-price .original {
+  font-size: 11px; color: var(--text-light);
+  text-decoration: line-through;
+}
+.product-price .sale {
+  font-size: 15px; font-weight: 700; color: var(--primary);
+}
+.product-price .tag {
+  font-size: 9px; color: var(--primary);
+  background: var(--primary-light);
+  padding: 2px 6px; border-radius: 4px;
+  display: inline-block; margin-top: 2px;
+}
+
+/* Action Buttons */
+.action-buttons { display: flex; gap: 10px; margin-top: 16px; }
+.action-btn {
+  flex: 1; padding: 12px; border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; font-family: 'Noto Sans JP', sans-serif;
+}
+.action-btn.download {
+  background: var(--bg);
+  border: 2px solid var(--primary); color: var(--primary);
+}
+.action-btn.download:hover { background: var(--primary); color: #fff; }
+.action-btn.reset {
+  background: var(--bg-card); color: var(--text-light);
+  border: 1px solid var(--border);
+}
+.action-btn.reset:hover { background: var(--border); color: var(--text); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--primary); color: #fff;
+  padding: 12px 24px; border-radius: 8px;
+  font-size: 14px; font-weight: 700;
+  transition: transform 0.4s ease; z-index: 100;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+.hidden-input { display: none; }
+</style>
+</head>
+<body class="theme-ssin">
+
+<div class="app-header">
+<h1 id="headerTitle">Before / After</h1>
+<p>施術前後の比較写真を作成</p>
+</div>
+
+<div class="container">
+
+<!-- Brand Selector -->
+<div class="brand-selector">
+<button class="brand-btn active" data-brand="ssin" onclick="selectBrand('ssin')">SSIN STUDIO</button>
+<button class="brand-btn" data-brand="most" onclick="selectBrand('most')">most eyes</button>
+<button class="brand-btn" data-brand="lumiss" onclick="selectBrand('lumiss')">LUMISS</button>
+</div>
+
+<!-- Upload - Vertical -->
+<div class="upload-section">
+<div class="upload-box" id="beforeBox" onclick="document.getElementById('beforeInput').click()">
+<span class="upload-label">BEFORE</span>
+<span class="upload-icon">+</span>
+<span class="upload-text">施術前の写真</span>
+<img id="beforePreview" style="display:none">
+<div class="overlay">
+<span class="upload-icon" style="color:#fff">+</span>
+<span class="upload-text" style="color:#fff">写真を変更</span>
+</div>
+</div>
+<div class="upload-box" id="afterBox" onclick="document.getElementById('afterInput').click()">
+<span class="upload-label">AFTER</span>
+<span class="upload-icon">+</span>
+<span class="upload-text">施術後の写真</span>
+<img id="afterPreview" style="display:none">
+<div class="overlay">
+<span class="upload-icon" style="color:#fff">+</span>
+<span class="upload-text" style="color:#fff">写真を変更</span>
+</div>
+</div>
+</div>
+
+<input type="file" accept="image/*" id="beforeInput" class="hidden-input" onchange="handleImage(this, 'before')">
+<input type="file" accept="image/*" id="afterInput" class="hidden-input" onchange="handleImage(this, 'after')">
+
+<!-- Settings -->
+<div class="settings">
+<div class="setting-row">
+<span class="setting-label">メニュー</span>
+<div class="setting-input">
+<select id="menuSelect" onchange="updateAftercare()">
+<optgroup label="まつ毛パーマ">
+<option value="まつ毛パーマ" data-category="lash-perm">まつ毛パーマ</option>
+<option value="ラッシュリフト" data-category="lash-perm">ラッシュリフト</option>
+</optgroup>
+<optgroup label="まつ毛エクステ">
+<option value="LEDマツエク" data-category="led-ext">LEDマツエク</option>
+<option value="まつ毛エクステ" data-category="led-ext">まつ毛エクステ</option>
+<option value="マツエク リペア" data-category="led-ext">マツエク リペア</option>
+</optgroup>
+<optgroup label="眉毛">
+<option value="アイブロウワックス" data-category="brow">アイブロウワックス</option>
+<option value="眉毛パーマ" data-category="brow">眉毛パーマ（HBL）</option>
+<option value="アイブロウスタイリング" data-category="brow">アイブロウスタイリング</option>
+</optgroup>
+<optgroup label="セット">
+<option value="眉毛+まつ毛パーマ" data-category="set-lash">眉毛+まつ毛パーマ</option>
+<option value="フルフェイス" data-category="set-lash">フルフェイス</option>
+</optgroup>
+<optgroup label="その他">
+<option value="アイシャンプー" data-category="other">アイシャンプー</option>
+</optgroup>
+</select>
+</div>
+</div>
+<div class="setting-row">
+<span class="setting-label">担当</span>
+<div class="setting-input">
+<input type="text" id="staffInput" placeholder="スタッフ名を入力">
+</div>
+</div>
+</div>
+
+<!-- Generate -->
+<button class="generate-btn" id="generateBtn" onclick="generate()" disabled>画像を作成する</button>
+
+<!-- Preview -->
+<div class="preview-section" id="previewSection">
+<div class="preview-wrapper">
+<div class="preview-title">完成プレビュー</div>
+<div class="preview-canvas-wrap">
+<canvas id="canvas"></canvas>
+</div>
+</div>
+<div class="action-buttons">
+<button class="action-btn download" onclick="download()">保存する</button>
+<button class="action-btn reset" onclick="resetAll()">リセット</button>
+</div>
+</div>
+
+<!-- Aftercare -->
+<div class="aftercare-section" id="aftercareSection">
+<div class="aftercare-title" id="aftercareTitle">アフターケア情報</div>
+<div id="aftercareContent"></div>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const images = { before: null, after: null };
+let currentBrand = 'ssin';
+
+// Brand config
+const brandConfig = {
+  ssin: {
+    name: 'SSIN STUDIO',
+    theme: 'theme-ssin',
+    primary: '#5dc1cf',
+    primaryLight: '#e8f7f9',
+    headerBg: '#2c2c2c',
+    headerText: '#ffffff',
+    footerBg: '#2c2c2c',
+    footerText: '#ffffff',
+    footerSub: '#aaaaaa',
+    labelBg: '#f0f8f9',
+    labelColor: '#5dc1cf',
+    canvasBg: '#ffffff',
+    gapColor: '#ffffff'
+  },
+  most: {
+    name: 'most eyes',
+    theme: 'theme-most',
+    primary: '#f78da7',
+    primaryLight: '#fff0f4',
+    headerBg: '#1a1a1a',
+    headerText: '#ffffff',
+    footerBg: '#1a1a1a',
+    footerText: '#ffffff',
+    footerSub: '#999999',
+    labelBg: '#fff5f8',
+    labelColor: '#f78da7',
+    canvasBg: '#ffffff',
+    gapColor: '#ffffff'
+  },
+  lumiss: {
+    name: 'LUMISS',
+    theme: 'theme-lumiss',
+    primary: '#c9a96e',
+    primaryLight: '#faf6ef',
+    headerBg: '#3a3530',
+    headerText: '#f5efe5',
+    footerBg: '#3a3530',
+    footerText: '#f5efe5',
+    footerSub: '#b0a898',
+    labelBg: '#faf6ef',
+    labelColor: '#c9a96e',
+    canvasBg: '#fdfcfa',
+    gapColor: '#fdfcfa'
+  }
+};
+
+// Aftercare data
+const aftercareData = {
+  'lash-perm': {
+    title: 'まつ毛パーマ アフターケア',
+    icon: '👁',
+    tips: [
+      '施術後3〜4時間は目元を濡らさないでください',
+      'クレンジングはオイルフリーのものをご使用ください',
+      '目をこすらないようにしましょう（持続力に影響します）',
+      'まつ毛美容液を毎晩塗布すると、持ちとハリが向上します',
+      'うつ伏せ寝は避け、仰向けで就寝がおすすめです',
+      '次回施術の目安は約4〜6週間後です'
+    ],
+    products: [
+      {
+        name: 'ヴァージンラッシュセラム',
+        desc: 'コーティング+ケア。束感を出しながら持ちをUP',
+        icon: '✨',
+        original: '¥2,200',
+        sale: '¥2,000',
+        tag: '新規限定'
+      },
+      {
+        name: 'フェニックス カールアップコーティング',
+        desc: '強力ホールドでカールを長期間キープ',
+        icon: '💎',
+        original: '¥3,850',
+        sale: '¥3,300',
+        tag: '新規限定'
+      },
+      {
+        name: 'ラッシュアディクト',
+        desc: '長さ特化の美容液。筆タイプで塗りやすい',
+        icon: '🌿',
+        original: '¥11,000',
+        sale: '¥10,000',
+        tag: '新規限定'
+      }
+    ]
+  },
+  'led-ext': {
+    title: 'LEDマツエク アフターケア',
+    icon: '💡',
+    tips: [
+      '施術後5〜6時間は目元を濡らさないでください',
+      'オイルクレンジングは絶対にNG。ジェルまたは水性クレンジングを使用',
+      'まつ毛の根元は触らず、優しく洗顔してください',
+      'ビューラーは使用しないでください',
+      'コーティング剤を毎日塗ると持ちが約1.5倍に',
+      'うつ伏せ寝はエクステが取れやすくなるので避けましょう',
+      '次回リペアの目安は2〜3週間後です'
+    ],
+    products: [
+      {
+        name: 'ヴァージンラッシュセラム',
+        desc: 'コーティング+ケア。エクステの持ちを大幅UP',
+        icon: '✨',
+        original: '¥2,200',
+        sale: '¥2,000',
+        tag: '新規限定'
+      },
+      {
+        name: 'フェニックス カールアップコーティング',
+        desc: 'エクステのカール持続に。朝塗るだけの簡単ケア',
+        icon: '💎',
+        original: '¥3,850',
+        sale: '¥3,300',
+        tag: '新規限定'
+      },
+      {
+        name: 'エグータム',
+        desc: 'ボリューム・太さ重視の美容液。自まつ毛の土台づくりに',
+        icon: '🌱',
+        original: '',
+        sale: '¥6,000',
+        tag: ''
+      }
+    ]
+  },
+  'brow': {
+    title: '眉毛施術 アフターケア',
+    icon: '✏️',
+    tips: [
+      '施術後24時間は眉周りへの刺激を避けてください',
+      'ワックス施術後は赤みが出ることがあります（通常数時間で引きます）',
+      '当日のプール・サウナ・激しい運動は避けてください',
+      '保湿クリームで眉周りを保護すると肌荒れ防止になります',
+      '眉毛パーマの場合、施術後3時間は水濡れを避けてください',
+      '次回施術の目安は約3〜4週間後です'
+    ],
+    products: [
+      {
+        name: 'エグータム（眉毛にも使用可）',
+        desc: '眉毛のボリュームアップにも効果的。筆タイプ',
+        icon: '🌱',
+        original: '',
+        sale: '¥6,000',
+        tag: ''
+      }
+    ]
+  },
+  'set-lash': {
+    title: 'セットメニュー アフターケア',
+    icon: '⭐',
+    tips: [
+      '施術後3〜4時間は目元・眉周りを濡らさないでください',
+      'クレンジングはオイルフリーのものをご使用ください',
+      '目をこすらないようにしましょう',
+      '眉周りの保湿も忘れずに行ってください',
+      'まつ毛美容液を毎晩塗布すると、持ちとハリが向上します',
+      '次回施術の目安：まつ毛パーマ4〜6週間/眉毛3〜4週間'
+    ],
+    products: [
+      {
+        name: 'ヴァージンラッシュセラム',
+        desc: 'コーティング+ケア。束感を出しながら持ちをUP',
+        icon: '✨',
+        original: '¥2,200',
+        sale: '¥2,000',
+        tag: '新規限定'
+      },
+      {
+        name: 'フェニックス カールアップコーティング',
+        desc: '強力ホールドでカールを長期間キープ',
+        icon: '💎',
+        original: '¥3,850',
+        sale: '¥3,300',
+        tag: '新規限定'
+      },
+      {
+        name: 'ラッシュアディクト',
+        desc: '長さ特化の美容液。筆タイプで塗りやすい',
+        icon: '🌿',
+        original: '¥11,000',
+        sale: '¥10,000',
+        tag: '新規限定'
+      }
+    ]
+  },
+  'other': {
+    title: 'アイシャンプー アフターケア',
+    icon: '💧',
+    tips: [
+      'アイシャンプーで目元が清潔になりました',
+      '日々のクレンジング時も目元は優しく洗いましょう',
+      'まつ毛美容液の浸透率が上がっているので、今日からの塗布がおすすめ',
+      '定期的なアイシャンプーで、まつ毛ダニやメイク残りを予防できます'
+    ],
+    products: [
+      {
+        name: 'ヴァージンラッシュセラム',
+        desc: '清潔になったまつ毛に美容液が浸透しやすい状態です',
+        icon: '✨',
+        original: '¥2,200',
+        sale: '¥2,000',
+        tag: '新規限定'
+      }
+    ]
+  }
+};
+
+function selectBrand(brand) {
+  currentBrand = brand;
+  const config = brandConfig[brand];
+
+  // Update body theme
+  document.body.className = config.theme;
+
+  // Update active button
+  document.querySelectorAll('.brand-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.brand === brand);
+  });
+
+  // Regenerate if images exist
+  if (images.before && images.after) {
+    generate();
+  }
+}
+
+function handleImage(input, type) {
+  const file = input.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      images[type] = img;
+
+      const preview = document.getElementById(type + 'Preview');
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+
+      const box = document.getElementById(type + 'Box');
+      box.classList.add('has-image');
+
+      const labels = box.querySelectorAll('.upload-label, .upload-icon, .upload-text');
+      labels.forEach(el => { if (!el.closest('.overlay')) el.style.display = 'none'; });
+
+      updateGenerateButton();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateGenerateButton() {
+  document.getElementById('generateBtn').disabled = !(images.before && images.after);
+}
+
+function generate() {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const config = brandConfig[currentBrand];
+
+  const menu = document.getElementById('menuSelect').value;
+  const staff = document.getElementById('staffInput').value;
+
+  // Canvas dimensions - vertical layout
+  const imgW = 800;
+  const imgH = 600;
+  const gap = 4;
+  const headerH = 56;
+  const labelH = 30;
+  const footerH = 72;
+  const totalW = imgW;
+  const totalH = headerH + labelH + imgH + gap + labelH + imgH + footerH;
+
+  canvas.width = totalW;
+  canvas.height = totalH;
+
+  // Background
+  ctx.fillStyle = config.canvasBg;
+  ctx.fillRect(0, 0, totalW, totalH);
+
+  // Header
+  ctx.fillStyle = config.headerBg;
+  ctx.fillRect(0, 0, totalW, headerH);
+
+  ctx.fillStyle = config.headerText;
+  ctx.font = '500 22px "Noto Sans JP", "Hiragino Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Before  /  After', totalW / 2, 37);
+
+  // BEFORE label
+  let y = headerH;
+  ctx.fillStyle = config.labelBg;
+  ctx.fillRect(0, y, totalW, labelH);
+  ctx.fillStyle = config.labelColor;
+  ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('BEFORE', totalW / 2, y + 21);
+
+  // Before image
+  y += labelH;
+  drawCroppedImage(ctx, images.before, 0, y, imgW, imgH);
+
+  // Gap
+  y += imgH;
+  ctx.fillStyle = config.gapColor;
+  ctx.fillRect(0, y, totalW, gap);
+
+  // AFTER label
+  y += gap;
+  ctx.fillStyle = config.labelBg;
+  ctx.fillRect(0, y, totalW, labelH);
+  ctx.fillStyle = config.labelColor;
+  ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('AFTER', totalW / 2, y + 21);
+
+  // After image
+  y += labelH;
+  drawCroppedImage(ctx, images.after, 0, y, imgW, imgH);
+
+  // Footer
+  y += imgH;
+  ctx.fillStyle = config.footerBg;
+  ctx.fillRect(0, y, totalW, footerH);
+
+  // Brand name
+  ctx.fillStyle = config.footerText;
+  ctx.font = '700 20px "Noto Sans JP", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(config.name, 20, y + 30);
+
+  // Menu + Staff
+  let infoText = menu;
+  if (staff) infoText += '  |  担当: ' + staff;
+  ctx.fillStyle = config.footerSub;
+  ctx.font = '400 14px "Noto Sans JP", sans-serif';
+  ctx.fillText(infoText, 20, y + 52);
+
+  // Date
+  const now = new Date();
+  const dateStr = now.getFullYear() + '/' +
+    String(now.getMonth() + 1).padStart(2, '0') + '/' +
+    String(now.getDate()).padStart(2, '0');
+  ctx.fillStyle = config.footerSub;
+  ctx.font = '400 14px "Noto Sans JP", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(dateStr, totalW - 20, y + 30);
+
+  // Show preview
+  document.getElementById('previewSection').classList.add('visible');
+
+  // Show aftercare
+  updateAftercare();
+
+  setTimeout(() => {
+    document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function drawCroppedImage(ctx, img, x, y, w, h) {
+  const targetRatio = w / h;
+  const imgRatio = img.width / img.height;
+  let sx, sy, sw, sh;
+
+  if (imgRatio > targetRatio) {
+    // Image is wider: crop sides
+    sh = img.height;
+    sw = img.height * targetRatio;
+    sx = (img.width - sw) / 2;
+    sy = 0;
+  } else {
+    // Image is taller: crop top/bottom
+    sw = img.width;
+    sh = img.width / targetRatio;
+    sx = 0;
+    sy = (img.height - sh) / 2;
+  }
+
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+function updateAftercare() {
+  const select = document.getElementById('menuSelect');
+  const option = select.options[select.selectedIndex];
+  const category = option.dataset.category;
+  const data = aftercareData[category];
+
+  if (!data) return;
+
+  const section = document.getElementById('aftercareSection');
+  const content = document.getElementById('aftercareContent');
+  const title = document.getElementById('aftercareTitle');
+
+  title.textContent = data.icon + ' ' + data.title;
+
+  let html = '';
+
+  // Tips
+  html += '<div class="aftercare-category">ホームケアのポイント</div>';
+  html += '<ul class="aftercare-list">';
+  data.tips.forEach(tip => {
+    html += '<li>' + tip + '</li>';
+  });
+  html += '</ul>';
+
+  // Products
+  if (data.products.length > 0) {
+    html += '<div class="aftercare-category">おすすめホームケア商品</div>';
+    html += '<div class="product-cards">';
+    data.products.forEach(p => {
+      html += '<div class="product-card">';
+      html += '<div class="product-icon">' + p.icon + '</div>';
+      html += '<div class="product-info">';
+      html += '<div class="product-name">' + p.name + '</div>';
+      html += '<div class="product-desc">' + p.desc + '</div>';
+      html += '</div>';
+      html += '<div class="product-price">';
+      if (p.original) {
+        html += '<div class="original">' + p.original + '</div>';
+      }
+      html += '<div class="sale">' + p.sale + '</div>';
+      if (p.tag) {
+        html += '<div class="tag">' + p.tag + '</div>';
+      }
+      html += '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  content.innerHTML = html;
+
+  // Show if preview is visible
+  if (document.getElementById('previewSection').classList.contains('visible')) {
+    section.classList.add('visible');
+  }
+}
+
+function download() {
+  const canvas = document.getElementById('canvas');
+  const config = brandConfig[currentBrand];
+  const menu = document.getElementById('menuSelect').value;
+  const now = new Date();
+  const dateStr = now.getFullYear() +
+    String(now.getMonth() + 1).padStart(2, '0') +
+    String(now.getDate()).padStart(2, '0');
+  const filename = 'BeforeAfter_' + config.name.replace(/\s/g, '') + '_' + menu + '_' + dateStr + '.png';
+
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+
+  showToast('画像を保存しました');
+}
+
+function resetAll() {
+  images.before = null;
+  images.after = null;
+
+  ['before', 'after'].forEach(type => {
+    const preview = document.getElementById(type + 'Preview');
+    preview.style.display = 'none';
+    preview.src = '';
+
+    const box = document.getElementById(type + 'Box');
+    box.classList.remove('has-image');
+
+    const labels = box.querySelectorAll('.upload-label, .upload-icon, .upload-text');
+    labels.forEach(el => { if (!el.closest('.overlay')) el.style.display = ''; });
+  });
+
+  document.getElementById('beforeInput').value = '';
+  document.getElementById('afterInput').value = '';
+  document.getElementById('staffInput').value = '';
+  document.getElementById('previewSection').classList.remove('visible');
+  document.getElementById('aftercareSection').classList.remove('visible');
+  updateGenerateButton();
+
+  showToast('リセットしました');
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// Initialize aftercare on load
+updateAftercare();
+</script>
+
+</body>
+</html>

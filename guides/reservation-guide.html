@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【アイサロン】次回予約獲得 完全オペレーションマニュアル</title>
+<style>
+body { font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+h1 { color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; font-size: 24px; }
+h2 { color: #e74c3c; border-left: 5px solid #e74c3c; padding-left: 12px; margin-top: 40px; font-size: 20px; }
+h3 { color: #2c3e50; margin-top: 25px; font-size: 17px; }
+h4 { color: #555; font-size: 15px; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; font-size: 14px; }
+th { background: #f8f9fa; font-weight: bold; }
+.highlight { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 15px 0; }
+.important { background: #f8d7da; padding: 15px; border-left: 4px solid #dc3545; margin: 15px 0; }
+.success { background: #d4edda; padding: 15px; border-left: 4px solid #28a745; margin: 15px 0; }
+.info { background: #d1ecf1; padding: 15px; border-left: 4px solid #17a2b8; margin: 15px 0; }
+.prescription { background: #e8d5f5; padding: 15px; border-left: 4px solid #8e44ad; margin: 15px 0; }
+.script-box { background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin: 10px 0; font-size: 14px; }
+.script-box .label { font-weight: bold; color: #e74c3c; }
+.source { font-size: 12px; color: #888; margin-top: 5px; }
+.source a { color: #3498db; }
+.toc { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc li { padding: 4px 0; }
+.toc li::before { content: "■ "; color: #e74c3c; }
+.toc li.new::after { content: " NEW"; color: #e74c3c; font-size: 11px; font-weight: bold; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-right: 5px; }
+.badge-timing { background: #e74c3c; color: white; }
+.badge-who { background: #3498db; color: white; }
+.badge-tool { background: #28a745; color: white; }
+.badge-new { background: #8e44ad; color: white; }
+blockquote { border-left: 3px solid #ccc; padding-left: 15px; color: #555; font-style: italic; }
+.flow-step { display: flex; align-items: flex-start; margin: 10px 0; }
+.flow-num { background: #e74c3c; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; flex-shrink: 0; }
+.flow-num.purple { background: #8e44ad; }
+.page-break { page-break-before: always; }
+.price-card { background: linear-gradient(135deg, #f5f5f5, #fff); border: 2px solid #e74c3c; border-radius: 12px; padding: 20px; margin: 15px 0; }
+.price-card h4 { color: #e74c3c; margin-top: 0; }
+.price-old { text-decoration: line-through; color: #999; font-size: 14px; }
+.price-new { color: #e74c3c; font-size: 22px; font-weight: bold; }
+.cepn-box { background: #f0f7ff; border: 1px solid #4a90d9; border-radius: 8px; padding: 15px; margin: 10px 0; }
+.cepn-box dt { font-weight: bold; color: #2c5282; }
+.objection-box { background: #fff5f5; border: 1px solid #e53e3e; border-radius: 8px; padding: 15px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h1>【アイサロン】次回予約獲得 完全オペレーションマニュアル</h1>
+
+<p style="text-align: right; color: #888;">作成日：2026年3月3日（v2.0 更新）<br>
+対象ブランド：SSIN STUDIO / most eyes / LUMISS</p>
+
+<div class="important">
+<strong>本マニュアルの目的</strong><br>
+直営店舗における次回予約のパッケージ化（＝仕組み化）を実現し、スタッフの経験年数に依存しない、再現性のある次回予約オペレーションを構築する。<br><br>
+<strong>現状の課題（社内データより）</strong><br>
+業界平均の次回予約率は40〜50%であるのに対し、各直営店舗は0〜23%にとどまっている。次回予約率の低さが再来客数の減少→売上未達の根本原因となっている。
+</div>
+
+<div class="prescription">
+<strong>v2.0 コアコンセプト：「ホームケアは処方箋」</strong><br>
+施術だけでなく、お客様一人ひとりの状態に合わせた<strong>パーソナルな「処方箋」</strong>としてホームケア商品を提案する。医師が患者に処方箋を出すように、プロのアイリストがお客様の悩み・毛質・生活習慣を診断し、最適なケアを処方する。これにより<strong>「施術 + ホームケア + 次回予約」の三位一体</strong>で、お客様の目元を継続的に最高の状態に保つ。<br><br>
+<strong>三位一体の関係：</strong><br>
+施術（サロンケア）= 治療 ／ ホームケア（物販）= 処方薬 ／ 次回予約 = 次回の通院
+</div>
+
+<div class="toc">
+<strong>目次</strong>
+<ul>
+<li>第1章：次回予約の基本戦略と数値目標</li>
+<li>第2章：施術メニュー別の最適来店周期</li>
+<li class="new">第3章：来店〜退店の完全オペレーション（タイムライン）</li>
+<li class="new">第4章：CEPNフレーム ─ カウンセリングの型</li>
+<li class="new">第5章：「ホームケアは処方箋」─ 物販×次回予約の統合戦略</li>
+<li class="new">第6章：90秒クロージングフロー ─ 回数券→次回予約→物販</li>
+<li>第7章：トークスクリプト集（場面別）</li>
+<li class="new">第8章：アウト返し集 ─ 断られた時の切り返し</li>
+<li>第9章：LINE活用によるフォローアップ</li>
+<li>第10章：店舗の環境整備（ツール・POP）</li>
+<li>第11章：スタッフ教育と目標管理</li>
+<li>第12章：KPI管理と改善サイクル</li>
+<li>出典一覧</li>
+</ul>
+</div>
+
+<!-- ===== 第1章 ===== -->
+<h2>第1章：次回予約の基本戦略と数値目標</h2>
+
+<h3>1-1. KPI優先順位（新規対象）</h3>
+
+<div class="important">
+<strong>最優先の順で実行・評価すること</strong>
+<ol>
+<li><strong>回数券</strong>（最も強力な来店ロック）</li>
+<li><strong>次回予約</strong>（回数券NGなら必ず確保）</li>
+<li><strong>物販販売</strong>（「ホームケアは処方箋」で提案）</li>
+<li><strong>クロスセル</strong>（眉毛+まつ毛のセット提案）</li>
+</ol>
+</div>
+<p class="source">出典：社内マネージャー作成クロージングスクリプト</p>
+
+<h3>1-2. なぜ次回予約が最重要KPIなのか</h3>
+<p>次回予約率は「未来の売上」を可視化する唯一の先行指標です。リピート率が「過去3ヶ月以内にお客様が再訪問したか」という事後指標であるのに対し、次回予約率は「来月何名のお客様が確定しているか」を示す予測指標です。</p>
+
+<div class="success">
+<strong>次回予約がもたらす3つのメリット</strong>
+<ol>
+<li><strong>売上の安定化</strong>：来月の来客数を事前に把握でき、目標に対する不足分を早期に手当てできる</li>
+<li><strong>失客の防止</strong>：「なんとなく来なくなった」顧客を仕組みで防ぐ。再来しない理由の80%以上は「きっかけがないだけ」</li>
+<li><strong>客単価の向上</strong>：定期来店の顧客はオプションメニュー・物販の購入率が高くなる傾向がある</li>
+</ol>
+</div>
+<p class="source">出典：<a href="https://infinity-mobius.com/news/15410/">INFINITE - サロンにおける次回予約の取り方とは？</a>、<a href="https://rsvia.co.jp/column/how-to-increase-repeaters/">リザービア - 美容サロンのリピーターの作り方</a></p>
+
+<h3>1-3. 数値目標の設定</h3>
+<table>
+<tr><th>指標</th><th>現状（全店平均）</th><th>第1目標（3ヶ月後）</th><th>第2目標（6ヶ月後）</th></tr>
+<tr><td>次回予約率（全体）</td><td>約10〜20%</td><td><strong>40%</strong></td><td><strong>60%</strong></td></tr>
+<tr><td>新規→2回目予約率</td><td>約15%</td><td><strong>50%</strong></td><td><strong>70%</strong></td></tr>
+<tr><td>再来→固定予約率</td><td>約20%</td><td><strong>60%</strong></td><td><strong>80%</strong></td></tr>
+</table>
+
+<h3>1-4. 再来の段階的定義（社内基準）</h3>
+<table>
+<tr><th>段階</th><th>定義</th><th>目標契約率</th></tr>
+<tr><td>新規再来</td><td>1回目来店後、2ヶ月以内に2回目来店</td><td>50%以上</td></tr>
+<tr><td>再来再来</td><td>2回目来店後、2ヶ月以内に3回目来店</td><td>70%以上</td></tr>
+<tr><td>固定再来</td><td>3回目来店後、2ヶ月以内に4回目来店</td><td>85%以上</td></tr>
+</table>
+<p class="source">出典：社内ナレッジDB（シート編集要件定義書より）</p>
+
+
+<!-- ===== 第2章 ===== -->
+<h2 class="page-break">第2章：施術メニュー別の最適来店周期</h2>
+
+<div class="info">
+<strong>毛周期の核心</strong>：「毛周期を変えるのではなく、同じタイミングで処理した毛の割合を増やすことで見た目が揃い、持ちが良くなる」─ この一言をお客様に伝えるだけで、定期来店の必要性が腹落ちする。
+</div>
+
+<table>
+<tr><th>施術メニュー</th><th>推奨来店周期</th><th>最低施術間隔</th><th>根拠・説明ポイント</th></tr>
+<tr><td><strong>まつ毛パーマ<br>（ラッシュリフト）</strong></td><td>4〜6週間</td><td>3週間以上</td><td>毛周期により新しく生えたストレート毛と、パーマが残っている毛が混在し始める時期。カールのばらつきが出る前がベスト</td></tr>
+<tr><td><strong>まつ毛エクステ<br>（マツエク）</strong></td><td>3〜4週間</td><td>2週間以上</td><td>自まつ毛の毛周期で自然に抜け落ちるため、4週間で約半数が脱落。美しさを保つには3週間がリフレッシュの目安</td></tr>
+<tr><td><strong>マツエク リペア</strong></td><td>2〜3週間</td><td>-</td><td>フルセットの間に行うメンテナンス。リペア+フルセットの交互来店で費用対効果が高い</td></tr>
+<tr><td><strong>アイブロウワックス</strong></td><td>4〜6週間（月1回が理想）</td><td>-</td><td>眉毛の毛周期は3週間〜4ヶ月。定期的に続けることで不要な毛が細く・生えにくくなり、キープ力が向上する</td></tr>
+<tr><td><strong>眉毛パーマ<br>（ブロウラミネーション）</strong></td><td>4〜6週間</td><td>-</td><td>太い毛質：6〜8週間、細い毛質：4〜5週間。眉毛は月約3〜4mm成長するため、形が崩れ始める前がベスト</td></tr>
+<tr><td><strong>眉毛+まつ毛 セット</strong></td><td>4週間</td><td>-</td><td>両メニューの周期が重なるため、セットでの定期来店が最も効率的</td></tr>
+</table>
+
+<div class="highlight">
+<strong>初期定着の重要性（最初の3回ルール）</strong><br>
+「最初の2〜3回を1ヶ月間隔にすると"処理タイミング"が揃って、その後は1.5〜2ヶ月でもキレイが保ちやすくなります。」<br>
+<ul>
+<li>2ヶ月おきの方 → 「最初の2〜3回だけ1ヶ月で"処理済みの毛"を揃えるとムラ減＆持ちUP。その後1.5〜2ヶ月へ。」</li>
+<li>1.5ヶ月の方 → 「初回〜3回目を1ヶ月に寄せるとさらに安定します。」</li>
+<li>不定期の方 → 「最初の2回だけ1ヶ月で"世代揃え"。その後は無理なく調整。」</li>
+</ul>
+</div>
+
+<p class="source">出典：<a href="https://merseaco.jp/visit-cycle/">THE SALON Group - おすすめの来店サイクル</a>、<a href="https://lorraine-brow.co.jp/brow-lash/eyelash-perm-frequency/">ロレインブロウ - まつ毛パーマの頻度</a>、社内マネージャースクリプト</p>
+
+
+<!-- ===== 第3章 ===== -->
+<h2 class="page-break">第3章：来店〜退店の完全オペレーション（タイムライン）</h2>
+
+<div class="info">
+<strong>所要目安</strong>：受付 0:30 → カウンセリング 5〜7分 → 施術前提案 1分 → 施術中フォロー（各30秒×2）→ 仕上げ〜提案 2分 → 会計 1分 → 次回予約・アフターメッセージ
+</div>
+
+<table>
+<tr><th>STEP</th><th>時間</th><th>内容</th><th>目的</th></tr>
+<tr><td><strong>1. 受付〜導入</strong></td><td>0:30</td><td>挨拶→シート記入依頼（頻度／前店不満／興味メニュー／ホームケア）<br>「毛周期に合わせて最初の2〜3回で土台を整えると、持ち1.5〜2ヶ月を狙えます。」</td><td>安心感 ＋ "継続設計"の布石</td></tr>
+<tr><td><strong>2. カウンセリング</strong><br>（CEPNフレーム）</td><td>5〜7分</td><td>悩み→原因仮説→解決プランを共有<br>質問順序：目的/好み → 利用頻度 → 前店不満 → ホームケア → 興味メニュー</td><td>「ここなら悩みが解決できそう」という期待をつくる<br><strong>この時点では"売らない"</strong></td></tr>
+<tr><td><strong>3. 施術前の提案</strong></td><td>1分</td><td>回数券の概要を共有（押し売りせず"設計"として伝える）</td><td>押し売り感を消しつつ選択肢を提示</td></tr>
+<tr><td><strong>4. 施術中フォロー</strong></td><td>各30秒×2</td><td>毛周期の教育 ＋ 状態の説明 ＋ ホームケアの必要性</td><td>信頼構築 ＋ 次回予約と物販の伏線</td></tr>
+<tr><td><strong>5. 仕上がり〜本提案</strong><br>（EENフィードバック）</td><td>2分</td><td>鏡見せ → 写真で可視化 → 改善点と今後のプラン<br>回数券→次回予約→物販の順で提案</td><td><strong>回数券→（NGなら）次回→物販の順で決め切る</strong></td></tr>
+<tr><td><strong>6. 会計</strong></td><td>1分</td><td>決済（リンク決済も可）+ 次回予約の確定</td><td>摩擦ゼロで完了</td></tr>
+<tr><td><strong>7. お見送り</strong></td><td>-</td><td>笑顔で感謝を伝える。姿が見えなくなるまで頭を上げない</td><td>最後の印象づくり</td></tr>
+<tr><td><strong>8. アフターメッセージ</strong></td><td>当日</td><td>LINE送信：お礼 + ケアPOP + 施術写真 + 次回推奨日</td><td>フォローアップの自動化</td></tr>
+</table>
+
+<p class="source">出典：社内マネージャー作成クロージングスクリプト</p>
+
+
+<!-- ===== 第4章 ===== -->
+<h2 class="page-break">第4章：CEPNフレーム ─ カウンセリングの型</h2>
+
+<div class="prescription">
+<strong>「ホームケアは処方箋」の起点はここ</strong><br>
+医師が患者を診察するように、お客様の状態を「診断」し、施術とホームケアの「処方箋」を出す。CEPNフレームを使うことで、経験年数に関係なく、プロとしての提案ができるようになる。
+</div>
+
+<h3>4-1. CEPNフレーム（診断→仮説→計画）</h3>
+
+<div class="cepn-box">
+<dl>
+<dt>C（Concern）悩み</dt><dd>お客様の言葉で要約する（例：「持ちが悪い」「バラつく」「短い」）</dd>
+<dt>E（Evidence）根拠</dt><dd>目視所見・触診・生活習慣（例：毛先の切れ、就寝姿勢、こすり癖）</dd>
+<dt>P（Plan）計画</dt><dd>施術設計 ＋ ホームケア ＋ 来店周期（※回数券はまだ出さない）</dd>
+<dt>N（Next）次の測定</dt><dd>いつ／何を基準に改善判定するか（写真・感想・期間）</dd>
+</dl>
+</div>
+
+<h4>CEPNミニ台本</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「お悩みは"<strong>{悩み}</strong>"ですね。拝見すると<strong>{所見}</strong>があり、<strong>{生活要因}</strong>も関係しそうです。」</p>
+<p><span class="label">スタッフ：</span>「今日は<strong>{施術方針}</strong>で負担を抑えて整え、<strong>{ホームケア}</strong>を加えると<strong>{期待効果}</strong>が見込めます。」</p>
+<p><span class="label">スタッフ：</span>「次回<strong>{週数}</strong>後に<strong>{見るポイント}</strong>で改善度を一緒に確認しましょう。」</p>
+</div>
+
+<h3>4-2. カウンセリングの質問順序（固定）</h3>
+
+<table>
+<tr><th>#</th><th>質問</th><th>深掘りポイント</th></tr>
+<tr><td>1</td><td>目的／好み</td><td>「しっかり上がりたい」or「ナチュラル」/ 丸み or ストレート</td></tr>
+<tr><td>2</td><td>ご利用頻度</td><td>2ヶ月おき→初期1ヶ月提案 / 1.5ヶ月→寄せる提案 / 不定期→世代揃え提案</td></tr>
+<tr><td>3</td><td>前店の不満点</td><td>時間／デザイン／持ち／ダメージ／左右差…→ 悩み別テンプレで深掘り</td></tr>
+<tr><td>4</td><td>ホームケア</td><td>美容液の使用有無・効果実感→「処方箋」提案の布石</td></tr>
+<tr><td>5</td><td>興味メニュー</td><td>クロスセルの布石（眉毛+まつ毛セット提案など）</td></tr>
+</table>
+
+<h3>4-3. 施術後のEENフィードバック（見える化）</h3>
+
+<div class="cepn-box">
+<dl>
+<dt>E（Evidence）証拠</dt><dd>鏡＋写真2枚（正面/斜め）で所見を可視化（同意の上）</dd>
+<dt>E（Explanation）説明</dt><dd>どこがどう改善・課題は何かをお客様の言葉で復唱</dd>
+<dt>N（Next action）次の一手</dt><dd><strong>ホームケア1つ＋来店タイミング1つ</strong>だけ約束</dd>
+</dl>
+</div>
+
+<h4>EEN読み上げ例</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「今日は〇〇で仕上げました（鏡＋写真）。」</p>
+<p><span class="label">スタッフ：</span>「この辺りの毛が切れてしまっていて（指差し）、早めに落ちてばらつきが出るかもしれません。」</p>
+<p><span class="label">スタッフ：</span>「今日からはヴァージンで朝夜2回の保護と、なるべくうつ伏せ寝は控えてください。3〜4週目にムラが出やすいので次回また確認しましょう。」</p>
+</div>
+
+<p class="source">出典：社内マネージャー作成クロージングスクリプト（CEPN/EENフレーム）</p>
+
+
+<!-- ===== 第5章 ===== -->
+<h2 class="page-break">第5章：「ホームケアは処方箋」─ 物販×次回予約の統合戦略</h2>
+
+<div class="prescription">
+<strong>コンセプト：ホームケアは処方箋</strong><br>
+施術はサロンでのプロの「治療」。ホームケアは自宅での「処方薬」。次回予約は「次回の通院」。<br>
+この3つがセットで初めて、お客様の目元は最高の状態を保てる。<br><br>
+物販は「売る」のではなく、<strong>「お客様の悩みを解決する手段を処方する」</strong>行為。<br>
+「施術だけで今日良い」ではなく、<strong>「明日以降をもっと良くするための提案」</strong>であることを明言する。
+</div>
+
+<h3>5-1. 新規様限定価格（ホームケア処方箋の入口）</h3>
+
+<div class="highlight">
+<strong>新規のお客様限定で、ホームケア商品を特別価格でご案内しています。</strong><br>
+初回施術で状態を診断した上で、最適なホームケアを「処方」する。特別価格はその第一歩を踏み出しやすくする仕組みです。
+</div>
+
+<div class="price-card">
+<h4>ヴァージンラッシュセラム（コーティング＋ケア）</h4>
+<p><strong>処方の目的：</strong>パーマの持ちUP・束感キープ・保湿保護</p>
+<p>通常価格 <span class="price-old">&yen;2,200</span> → <strong>新規様限定 <span class="price-new">&yen;2,000</span></strong></p>
+<p>回数券セットの方は <strong>&yen;1,500</strong></p>
+<ul>
+<li>コーティング兼美容液 ─ 下地やマスカラ代わりとしてもOK</li>
+<li>ヒアルロン酸等の美容成分で根元〜毛先までケア</li>
+<li>束感再現＆持ち改善。1本で3〜4ヶ月使える</li>
+<li><strong>使い方：</strong>夜と朝にひと塗り（朝はたっぷりめで束感UP）。根元付けすぎNG（アルコール配合）</li>
+</ul>
+</div>
+
+<div class="price-card">
+<h4>フェニックス カールアップコーティング</h4>
+<p><strong>処方の目的：</strong>カールの強力ホールド・湿気や皮脂に負けない持続力</p>
+<p>通常価格 <span class="price-old">&yen;3,850</span> → <strong>新規様限定 <span class="price-new">&yen;3,300</span></strong></p>
+<ul>
+<li>独自の高機能フィルムがまつ毛を強力ホールド</li>
+<li>朝のパッチリ目元を夜までキープ</li>
+</ul>
+</div>
+
+<div class="price-card">
+<h4>ラッシュアディクト（長さ特化・まつ毛美容液）</h4>
+<p><strong>処方の目的：</strong>長さ出し・ハリ・コシ・ボリュームUP</p>
+<p>通常価格 <span class="price-old">&yen;11,000</span> → <strong>新規様限定 <span class="price-new">&yen;10,000</span></strong></p>
+<p>回数券購入者は <strong>10%OFF</strong></p>
+<ul>
+<li>筆タイプ（根元ケア向き）。5ml → 5〜6ヶ月持ち（最長1年以内に使い切り）</li>
+<li>早い方で2週間〜、多くは1〜2ヶ月で実感</li>
+<li>実感が早いのでズボラな方にも続けやすい</li>
+<li><strong>使い方：</strong>夜1回・二度塗り禁止・筆は入り口でしごき薄塗り・片道ずつ（往復しない）</li>
+<li>赤み＝血行促進反応の場合あり。気になれば頻度を落とす</li>
+</ul>
+</div>
+
+<h3>5-2. 悩み別「処方箋」マップ</h3>
+
+<table>
+<tr><th>お客様の悩み</th><th>施術での解決</th><th>ホームケア処方</th><th>処方トーク</th></tr>
+<tr><td>すぐ下がる /<br>逆さまつ毛</td><td>まつ毛パーマで<br>根元から立ち上げ</td><td><strong>ヴァージンラッシュセラム</strong><br>（コーティングで形を長持ち）</td><td>「めちゃくちゃ綺麗に上がりましたね！長持ちしていただきたいので、コーティングは必須です。美容成分も入っているのでケアも同時にできますよ」</td></tr>
+<tr><td>短い / 少ない</td><td>パーマで<br>ボリュームを補う</td><td><strong>ラッシュアディクト</strong><br>（長さ出し + ハリコシ）</td><td>「すごく綺麗です！この辺に切れた部分があって（指差し）、早めに落ちてばらつきが出るかもしれません。長さ出しタイプでしっかり伸ばしながらケアしていくのがベストです」</td></tr>
+<tr><td>切れ毛 /<br>ダメージ</td><td>アイシャンプー＋<br>トリートメント</td><td><strong>エグータム</strong><br>（ハリコシ補強）</td><td>「とても綺麗です！長さは十分なので、少し毛が華奢に感じます。ボリュームタイプの美容液で太さと密度を補うのがベストです」</td></tr>
+<tr><td>マスカラが<br>うまくのらない</td><td>似合わせデザインで<br>塗りやすい形に</td><td><strong>ヴァージンラッシュセラム</strong><br>（束感維持）</td><td>「コーティング力がしっかりしているので、束感がキレイにキープできますよ」</td></tr>
+<tr><td>まつ毛が少ない</td><td>デザイン調整で<br>見た目ボリュームUP</td><td><strong>エグータム</strong><br>（密度UP）</td><td>「美容液で育毛・ボリュームサポートしていくのがおすすめです」</td></tr>
+</table>
+
+<h3>5-3. 物販提案の原則（スリーステップ）</h3>
+
+<div class="flow-step">
+<div class="flow-num purple">1</div>
+<div><strong>カウンセリング：悩みを引き出す</strong><br>
+まず一つ褒める → お客様から悩みが出やすい<br>
+例：「まつ毛すごく長くて綺麗ですね」→「ここが短くて…」「ダメージが…」</div>
+</div>
+
+<div class="flow-step">
+<div class="flow-num purple">2</div>
+<div><strong>施術中〜後半：状態説明→必要アイテムとホームケア</strong><br>
+どの<strong>タイプ（長さ／太さ・密度／コーティング）</strong>が必要かを明確化。<br>
+「処方箋」としてお客様の状態に合ったものを選ぶ</div>
+</div>
+
+<div class="flow-step">
+<div class="flow-num purple">3</div>
+<div><strong>会計前：商品の紹介・おすすめ</strong><br>
+ここまでで信頼が形成されているので、悩み→解決アイテムを短く提示。<br>
+<strong>「今日の○○様の状態だと、{推奨品}が合いそうです。まずはヴァージン&yen;2,000から始めて、長さ／太さは必要に応じて強化しましょう」</strong></div>
+</div>
+
+<h3>5-4. 物販のまとめトーク</h3>
+
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「当店は目的別に3ラインあります。<br>
+<strong>長さ</strong>を伸ばしたいなら<strong>ラッシュアディクト</strong>（3週間で実感が出やすい）。<br>
+<strong>太さ・密度</strong>なら<strong>エグータム</strong>（2ヶ月で存在感UP）。<br>
+<strong>持ちと束感の維持</strong>なら<strong>ヴァージン</strong>（コーティング＋ケア）。</p>
+<p>今日は○○様の状態だと<strong>{推奨品}</strong>が合いそうですが、入口は<strong>ヴァージン&yen;2,000（新規様限定価格）</strong>からも始められます。回数券の方は<strong>10%OFF</strong>です。」</p>
+</div>
+
+<div class="highlight">
+<strong>反応が薄い場合</strong>：「在庫がある限りいつでもご購入いただけます」と伝え、使い方POPを手渡し。押し売りにならないよう配慮する。
+</div>
+
+<h3>5-5. 購入後の使い方指導</h3>
+<table>
+<tr><th>ポイント</th><th>内容</th></tr>
+<tr><td>塗るタイミング</td><td><strong>お風呂上がり"最初"</strong>に塗る（無コーティングの素肌がベスト）</td></tr>
+<tr><td>忘れた日</td><td>翌朝 洗顔後にひと塗り→10秒乾かしてメイク</td></tr>
+<tr><td>赤み・かゆみ</td><td>血行促進反応のことが多い。気になれば2〜3日に1回に調整</td></tr>
+<tr><td>使用期限</td><td>アディクト：半年〜最長1年以内 / エグータム：2〜3ヶ月（最長半年）</td></tr>
+</table>
+
+<p class="source">出典：社内マネージャースクリプト（物販トーク・商品別スクリプト）</p>
+
+
+<!-- ===== 第6章 ===== -->
+<h2 class="page-break">第6章：90秒クロージングフロー ─ 回数券→次回予約→物販</h2>
+
+<div class="important">
+<strong>KPI優先順に決める：①回数券（セット）→ ②次回予約 → ③物販</strong><br>
+仕上がりを見せた瞬間が最も決断しやすい。この90秒で「三位一体」を完成させる。
+</div>
+
+<h3>6-1. 90秒フロー</h3>
+
+<div class="flow-step">
+<div class="flow-num">1</div>
+<div><strong>鏡見せ → 次回日提示（即時）</strong><br>
+<div class="script-box">
+「すごくお似合いです。3〜4週目にムラが出やすいので、次回はちょうど1ヶ月後の<strong>○/○(○) or ○/○(○)</strong>がベストです。」
+</div></div>
+</div>
+
+<div class="flow-step">
+<div class="flow-num">2</div>
+<div><strong>回数券の意向確認（価値を一言で）</strong><br>
+<div class="script-box">
+「同じ回数券に<strong>2つの特典</strong>がついています。<br>
+① 初回限定で割引価格 ② 最初の3回は1回あたり1.5ヶ月の有効期限で施術周期の取りこぼしを防止<br>
+今日から始めますか？」
+</div></div>
+</div>
+
+<div class="flow-step">
+<div class="flow-num">3</div>
+<div><strong>分岐</strong><br>
+<table>
+<tr><th>A. 回数券OK</th><td>回数・金額の最終確認 → リンク決済も可 → <strong>物販：悩み別に処方箋提案</strong> → 次回予約：1ヶ月後</td></tr>
+<tr><th>B. 迷い／NG</th><td><strong>次回予約を先に確定</strong>（候補2枠まで提示）→ 当日予約特典（500円引き）を付与 → <strong>物販はヴァージンのみを入口提案</strong>（負担小）</td></tr>
+</table>
+</div>
+</div>
+
+<div class="flow-step">
+<div class="flow-num">4</div>
+<div><strong>最終確認・記録</strong><br>
+予約日時／購入品／特典条件を<strong>口頭復唱</strong> → アフターメッセージ送信（ケア・日程・特典条件）</div>
+</div>
+
+<h3>6-2. 30秒ショート版（忙しい時用）</h3>
+
+<div class="script-box">
+<p>「次回は1ヶ月後がベストです。同じ回数券に初回割引と1.5ヶ月有効期限の2つの特典がついていて、2回目・3回目を逃さず安定できます。今日からいかがですか？」</p>
+<p>「迷われたら、まず次回だけ確定しておきましょう。当日特典はそのまま適用、24時間以内の変更OKです。」</p>
+</div>
+
+<h3>6-3. 回数券の詳細</h3>
+
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>種類</td><td>初回限定の回数券（本日分から3回分を特別価格）</td></tr>
+<tr><td>有効期限</td><td>最初の3回まで：1回あたり<strong>1.5ヶ月</strong>（従来2ヶ月→短縮して周期を確保）</td></tr>
+<tr><td>購入者特典</td><td>フルフェイス1,000円引き / フェイシャル1部位500円引き / ブラックティント200円引き</td></tr>
+<tr><td>決済方法</td><td>スクエアのリンク決済可能（現金用意なしでもOK）</td></tr>
+</table>
+
+<h3>6-4. 次回予約の当日特典</h3>
+
+<table>
+<tr><th>条件</th><th>特典</th></tr>
+<tr><td>施術当日中にLINE or カミングスーンから予約</td><td>次回施術 <strong>500円引き</strong></td></tr>
+<tr><td>当日中に予約できなかった場合</td><td>24時間以内の連絡でも特典適用</td></tr>
+</table>
+
+<div class="info">
+<strong>キャンセル料の自動化</strong>：キャンセルが起きてもシステムで自動請求されるため、スタッフが気兼ねなく次回予約を促すことができる。
+</div>
+
+<p class="source">出典：社内マネージャースクリプト（クロージングプロセス）</p>
+
+
+<!-- ===== 第7章 ===== -->
+<h2 class="page-break">第7章：トークスクリプト集（場面別）</h2>
+
+<div class="info">
+以下のスクリプトは「丸暗記」ではなく「型」として使用してください。お客様ごとにパーソナライズすることが重要です。毎朝の朝礼で3分間の読み合わせを行い、自然に口から出るようにしましょう。
+</div>
+
+<h3>7-1. 受付〜導入</h3>
+
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「こんにちは。お名前をお伺いしてもよろしいでしょうか。」</p>
+<p><span class="label">スタッフ：</span>「○○様、お待ちしておりました。スリッパにお履き替えをお願いいたします。」</p>
+<p>→ お客様の靴は必ず揃える。雨の日は傘を傘立てに。</p>
+<p style="color: #888;">暑い時期：「本日はお暑い中お越しいただき、ありがとうございます。」<br>
+寒い時期：「本日はお寒い中お越しいただき、ありがとうございます。」<br>
+雨/雪の日：「本日はお足元の悪い中お越しいただき、ありがとうございます。」</p>
+</div>
+
+<h3>7-2. カウンセリング時の深掘りトーク</h3>
+
+<h4>前店の不満：持ちが悪い</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「以前施術受けた際に持ちが気になるとのことでしたが、施術後どのくらいの期間で気になりましたでしょうか？」</p>
+<p><span class="label">スタッフ：</span>「かしこまりました。持ちが悪くなる原因としては、ダメージのかかりすぎや上げ方のデザインなど様々な原因があります。状態を見させていただき、なるべく持ちが良くなるデザインやケア方法を後ほどご説明していきますね。」</p>
+</div>
+
+<h4>前店の不満：仕上がり・上がりが悪い</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「以前施術受けた際に仕上がりが気になるとのことでしたが、どこが気になったか伺ってもよろしいでしょうか？また、施術後すぐ気になりましたか？時間が経ってから気になり始めましたか？」</p>
+</div>
+
+<h4>ホームケアのヒアリング</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「ホームケアの記載もありがとうございます。今ご使用されているものは効果出てますでしょうか？」</p>
+<p>→ 出てたらOK / 出てなかったら「施術中にしっかりご説明しますね」</p>
+</div>
+
+<h3>7-3. 施術中の毛周期教育トーク</h3>
+
+<h4>【まつ毛パーマの場合】</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「○○様、まつ毛って実は4〜6週間で生え変わるんですよ。今日かけたパーマはその間しっかりカールが持続しますが、新しく生えてくるまつ毛はストレートなので、だんだんカールにばらつきが出てきます。」</p>
+<p><span class="label">スタッフ：</span>「毛周期を変えるのではなく、同じタイミングで処理した毛の割合を増やすことで見た目が揃い、持ちが良くなるんです。」</p>
+</div>
+
+<h4>【眉毛施術の場合】</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「眉毛は4週間で生え変わります。定期的にプロが整えることで、不要な毛が少しずつ細く・生えにくくなっていくんです。自己処理を減らして、毛周期に合わせてサロンで整えていくと、どんどん理想の眉に近づいていきますよ。」</p>
+</div>
+
+<h3>7-4. 仕上がり確認〜ホームケア処方〜次回予約提案</h3>
+
+<h4>【まつ毛パーマ後】</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「お疲れ様でした。お鏡でご確認ください！すごく綺麗です！」</p>
+<p><span class="label">スタッフ：</span>「カウンセリングの際もお話ししましたが、よりよくするにはホームケアがとっても大切になります。コーティングを使用してる人としてない人では<strong>0.5ヶ月ぐらい持ちが違う</strong>んです。当店のお客様で使用している方は<strong>ほぼ全員が効果を実感</strong>してくれています。」</p>
+<p><span class="label">スタッフ：</span>「今後の来店周期は3〜4週間ほどでご来店いただけると、まつ毛パーマの定着や綺麗な状態が整って、今後の来店周期を伸ばすことができます。次回<strong>○/○</strong>ぐらいでのご来店がおすすめですが、ご都合いかがでしょうか？」</p>
+<p><span class="label">スタッフ：</span>「本日ご予約をお取りいただけると次回のお施術が<strong>500円お値引き</strong>でご案内できます。最初の3回くらいまでは定期的にご来店いただくのがおすすめです。」</p>
+</div>
+
+<h4>【眉毛ワックス後】</h4>
+<div class="script-box">
+<p><span class="label">スタッフ：</span>「お疲れ様でした。眉毛の形を安定させていくには、初めのうちは3〜4週間ごとのご来店がおすすめです。毛周期に合わせて定期的に整えていくことで、理想の形が定着しやすくなります。」</p>
+<p><span class="label">スタッフ：</span>「次回は○/○ぐらいでのご来店がおすすめですが、ご都合いかがでしょうか？本日ご予約をお取りいただけると次回のお施術が<strong>500円お値引き</strong>でご案内できます。」</p>
+<p><span class="label">スタッフ：</span>「予定が難しければ、『定着までは3回ほどのご来店』が理想ということを頭に置いていただければと思います。ぜひまたお任せくださいね！」</p>
+</div>
+
+<h3>7-5. NGトーク（やってはいけない声かけ）</h3>
+
+<table>
+<tr><th>NGトーク</th><th>なぜNGか</th><th>OKトークへの変換</th></tr>
+<tr><td>「またご来店の際はお気軽に…」</td><td>何も約束していない</td><td>「次回は○週間後がベストです」と具体的な提案をする</td></tr>
+<tr><td>「次回のご予約はどうされますか？」</td><td>質問であり提案ではない</td><td>「○○様の場合は〜なので、○月○日頃がおすすめです」</td></tr>
+<tr><td>「必要な時にまた来てください」</td><td>他店への流出リスクが高い</td><td>プロとして最適なタイミングを提示する</td></tr>
+<tr><td>物販を「ただ勧めるだけ」</td><td>押し売り感→魅力が伝わらない</td><td>「悩みを解決する手段」としてなぜこのアイテムかを説明</td></tr>
+</table>
+
+<p class="source">出典：社内マネージャースクリプト、<a href="https://faith-beautymanage.com/esthetic_salon_manage/effective_counseling.html">フェース - 脱NGトーク</a></p>
+
+
+<!-- ===== 第8章 ===== -->
+<h2 class="page-break">第8章：アウト返し集 ─ 断られた時の切り返し</h2>
+
+<h3>8-1. 回数券への断りへの返し</h3>
+
+<div class="objection-box">
+<h4>「今回は様子見で」</h4>
+<p><strong>共感：</strong>「初めてだと慎重になりますよね。」<br>
+<strong>再提案：</strong>「まず初回限定の割引で"土台作り"→その後に継続判断でもOKです。」<br>
+<strong>締め：</strong>「次回1ヶ月後の予定だけ押さえておきましょうか。前日17時までの変更も特典適用です。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「通い切れるか不安」</h4>
+<p><strong>共感：</strong>「スケジュール読みにくいですよね。」<br>
+<strong>再提案：</strong>「リンク決済で後日購入も可能です。3回スタート→様子見で。期限は1.5ヶ月/回で余裕あります。」<br>
+<strong>追加：</strong>「回数券は物販10%OFFも付くので総額ではお得になります。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「金額が気になる」</h4>
+<p><strong>共感＋比較：</strong>「単発×2〜3回より回数券の方が総額は安く、周期も一緒に相談可能なので仕上がりも安定します。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「回数券自体に抵抗がある」</h4>
+<p><strong>目的を伝える：</strong>「目的は2回目・3回目を逃さないことです。」<br>
+<strong>代替：</strong>「では次回1ヶ月後の予約＋当日特典でいきましょう。」</p>
+</div>
+
+<h3>8-2. 次回予約への断りへの返し</h3>
+
+<div class="objection-box">
+<h4>「予定がわからない」</h4>
+<p><strong>返答：</strong>「大丈夫です。仮で押さえておきます。合わなければLINEからワンタップで変更できます。」<br>
+<strong>候補：</strong>最有力の曜日/時間帯だけ第1候補を確保<br>
+<strong>締め：</strong>「まずは<strong>○/○(○) 18:00</strong>で仮押さえ → 前日まではペナルティなしで動かせます。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「今日は決められない・考えたい」</h4>
+<p><strong>返答：</strong>「もちろんです。特典だけ48時間キープします。ご自宅でゆっくりお決めください。」<br>
+<strong>代替：</strong>LINEクーポン発行 + Before/After写真送付<br>
+<strong>締め：</strong>「迷ったらこのメッセージに"○"だけ返信で枠確保できます。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「時間がとれない・忙しい」</h4>
+<p><strong>返答：</strong>「お時間最優先で組みます。朝イチ/ラストのスムーズな枠でご案内します。」<br>
+<strong>締め：</strong>「一旦<strong>○/○ 9:30</strong>を最短で押さえ、合わなければ動かしますね。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「キャンセルが怖い・予定が変わりやすい」</h4>
+<p><strong>返答：</strong>「ご安心ください。前日18:00まで無料変更可能です。予約の変更ができるリンクをお送りします。」</p>
+</div>
+
+<h3>8-3. 毛周期への疑問への返し</h3>
+
+<div class="objection-box">
+<h4>「そんなに頻繁に必要？」</h4>
+<p><strong>教育：</strong>「周期を変えるのではなく、処理タイミングを揃えて"見た目を統一"します。」<br>
+<strong>緩和：</strong>「最初の3回だけ1〜1.5ヶ月→その後は1.5〜2ヶ月でOKです。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「他店は2ヶ月おきで十分と言われた」</h4>
+<p><strong>尊重：</strong>「最終ゴールは2ヶ月運用で同じです！」<br>
+<strong>事実：</strong>「最初の2〜3回だけ1ヶ月間隔で"処理タイミング"を揃えると、その後1.5〜2ヶ月でも崩れにくくなります。」<br>
+<strong>証拠：</strong>「写真で経過管理して、3回目終了時に2ヶ月への切り替えを一緒に判断しましょう。」</p>
+</div>
+
+<h3>8-4. 物販への断りへの返し</h3>
+
+<div class="objection-box">
+<h4>「高い」</h4>
+<p><strong>入口提示：</strong>「入口は<strong>ヴァージン&yen;2,000（新規様限定価格）</strong>から始められます。1本で3〜4ヶ月使えるので、1日あたり約20円です。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「市販の美容液でも大丈夫？」</h4>
+<p><strong>尊重：</strong>「ケアしないより、市販でケアする方が断然良いです。」<br>
+<strong>違い：</strong>「サロン専売は機能成分濃度が高めで、目的に合う1本で早く結果が出ると、総額のムダ買いが減る＝コスパが上がります。」<br>
+<strong>他店スタッフの声：</strong>「市販のコーティング剤だと時間が経つとパッと開いて束感が取れてしまうという声がありますが、サロン専売品はしっかり固まってくれます。」</p>
+</div>
+
+<div class="objection-box">
+<h4>「効果あるの？」</h4>
+<p><strong>事実ベース：</strong>「目的別に選ぶと実感が出やすいです。写真で経過管理もしてみましょう。」<br>
+<strong>時期の目安：</strong>アディクト3週 / エグータム60日 / ヴァージン即日体感（束感・持ち）</p>
+</div>
+
+<p class="source">出典：社内マネージャー作成 アウト返し集</p>
+
+
+<!-- ===== 第9章 ===== -->
+<h2 class="page-break">第9章：LINE活用によるフォローアップ</h2>
+
+<h3>9-1. アフターメッセージテンプレ（施術当日）</h3>
+
+<div class="script-box">
+<p>本日はありがとうございます。次回は<strong>○/○（○）頃</strong>＝1ヶ月後がベストです。<br>
+ケア：こすらない／うつ伏せ回避／ヴァージンでコーティング。<br>
+変更は前日17時までが特典対象となります。</p>
+</div>
+
+<h3>9-2. 自動配信シナリオ</h3>
+
+<table>
+<tr><th>配信タイミング</th><th>配信内容</th><th>対象</th></tr>
+<tr><td>施術当日</td><td>お礼メッセージ＋ケア方法POP＋施術写真（同意の上）＋次回推奨日＋予約リンク</td><td>全来店者</td></tr>
+<tr><td>施術3日後</td><td>「施術後の状態はいかがですか？」＋口コミ投稿のお願い</td><td>全来店者</td></tr>
+<tr><td>施術3〜4週間後</td><td>「そろそろメンテナンスの時期です」＋期間限定クーポン（7日間有効）</td><td>次回予約未取得者</td></tr>
+<tr><td>施術6週間後</td><td>「今ならまだ毛周期に合わせた施術が可能です」＋特別クーポン</td><td>未予約・未来店者</td></tr>
+<tr><td>施術3ヶ月後</td><td>「久しぶりのお手入れ特別プランをご用意しました」</td><td>失客リスク顧客</td></tr>
+</table>
+
+<h3>9-3. 再来率向上の追加施策</h3>
+<table>
+<tr><th>施策</th><th>内容</th></tr>
+<tr><td>来店日当日/翌日のLINE</td><td>お礼メッセージ＋ケア方法POP＋施術写真送付（デザインの特徴をお伝え）</td></tr>
+<tr><td>予定不明時のフォロー</td><td>当日以内の連絡も特典適用。LINE送信で簡単予約</td></tr>
+<tr><td>失客顧客DM</td><td>1回限りで来なくなった顧客に「次回限定割引」DM送付</td></tr>
+<tr><td>紹介キャンペーン</td><td>「紹介客+ご本人に3,000円クーポン」</td></tr>
+</table>
+
+<p class="source">出典：社内マネージャースクリプト、社内ナレッジDB</p>
+
+
+<!-- ===== 第10章 ===== -->
+<h2 class="page-break">第10章：店舗の環境整備（ツール・POP）</h2>
+
+<h3>10-1. POP設置場所</h3>
+
+<table>
+<tr><th>設置場所</th><th>内容</th></tr>
+<tr><td>ドレッサー前</td><td>「次回予約制のご案内」カード + メニュー別推奨来店周期の表</td></tr>
+<tr><td>お手洗い</td><td>「次回予約で500円OFF」のPOP</td></tr>
+<tr><td>施術台（目に入る位置）</td><td>メニュー別の来店周期イラスト + ホームケア商品の案内</td></tr>
+<tr><td>レジ前</td><td>新規様限定物販価格のPOP + 回数券の案内</td></tr>
+</table>
+
+<h3>10-2. 必要なツール一覧</h3>
+
+<table>
+<tr><th>ツール</th><th>用途</th></tr>
+<tr><td>カウンセリングシート</td><td>CEPNフレームに基づく悩み深掘り（頻度／前店不満／興味メニュー／ホームケア）</td></tr>
+<tr><td>アフターカウンセリングシート</td><td>EENフィードバック記録 + 次回提案内容の記録</td></tr>
+<tr><td>ホームケア処方箋カード</td><td>お客様の悩み×推奨商品×使い方を記入してお渡し</td></tr>
+<tr><td>来店周期早見表</td><td>メニュー×毛質ごとの推奨周期一覧</td></tr>
+<tr><td>予約カード（手書き用）</td><td>次回予約日を記入してお渡し</td></tr>
+<tr><td>商品テスター</td><td>ヴァージン・エグータム・ラッシュアディクトの体験用</td></tr>
+<tr><td>使い方POPカード</td><td>物販購入者に渡す使い方ガイド</td></tr>
+<tr><td>100%声かけチェックシート</td><td>全スタッフが毎施術で次回予約声かけを実施したか記録</td></tr>
+</table>
+
+
+<!-- ===== 第11章 ===== -->
+<h2 class="page-break">第11章：スタッフ教育と目標管理</h2>
+
+<h3>11-1. カウンセリングの心得</h3>
+
+<div class="success">
+<ul>
+<li><strong>第一印象</strong>：人は見た目が8割。喋り方や声のトーンは1つ高く接客</li>
+<li><strong>表情</strong>：マスク越しだからこそ伝わりにくい。いつもよりオーバーに明るく</li>
+<li><strong>愛嬌</strong>：相槌や共感を忘れない。本音を出すヒアリングに必要な要素</li>
+<li><strong>気遣い</strong>：いかなる時も忘れない</li>
+<li><strong>判断力</strong>：どんなことも受け入れ対応していくプロ意識が大切</li>
+</ul>
+</div>
+
+<h3>11-2. 教育プログラム</h3>
+
+<table>
+<tr><th>項目</th><th>内容</th><th>頻度</th></tr>
+<tr><td><strong>朝礼スクリプト読み合わせ</strong></td><td>第7章のスクリプト + アウト返し集を3分間音読</td><td>毎日</td></tr>
+<tr><td><strong>ロールプレイング</strong></td><td>カウンセリング→物販処方→クロージングの流れを実演</td><td>週1回（15分）</td></tr>
+<tr><td><strong>商品知識研修</strong></td><td>物販3商品の成分・目的・実感時期・使い方・注意点を理解</td><td>月1回</td></tr>
+<tr><td><strong>成功事例共有会</strong></td><td>回数券・次回予約・物販が取れた事例を分析</td><td>週1回</td></tr>
+<tr><td><strong>数値振り返り</strong></td><td>個人別の次回予約率・物販率を確認</td><td>月1回</td></tr>
+</table>
+
+<h3>11-3. インセンティブ設計</h3>
+
+<table>
+<tr><th>達成基準</th><th>報酬例</th></tr>
+<tr><td>次回予約率 40%達成</td><td>3,000円</td></tr>
+<tr><td>次回予約率 60%達成</td><td>5,000円</td></tr>
+<tr><td>次回予約率 80%達成</td><td>10,000円</td></tr>
+<tr><td>店舗全体で月間目標達成</td><td>チーム食事会 or ギフトカード</td></tr>
+</table>
+
+<h3>11-4. 日常オペレーション</h3>
+
+<table>
+<tr><th>時間帯</th><th>アクション</th></tr>
+<tr><td>開店前（朝礼）</td><td>スクリプト読み合わせ（3分）+ 本日の目標確認</td></tr>
+<tr><td>10:00 / 15:00</td><td>「予約促進タイム」：未予約のお客様へLINEフォロー</td></tr>
+<tr><td>各施術後</td><td>100%声かけチェックシートに記録</td></tr>
+<tr><td>閉店後</td><td>次回予約獲得数を記録→ 週次で集計</td></tr>
+</table>
+
+
+<!-- ===== 第12章 ===== -->
+<h2 class="page-break">第12章：KPI管理と改善サイクル</h2>
+
+<h3>12-1. 追跡すべきKPI</h3>
+
+<table>
+<tr><th>KPI</th><th>測定方法</th><th>目標値</th><th>頻度</th></tr>
+<tr><td>次回予約率（全体）</td><td>次回予約獲得数 ÷ 総施術数</td><td>60%</td><td>日次・月次</td></tr>
+<tr><td>回数券成約率</td><td>回数券購入数 ÷ 新規来店数</td><td>30%</td><td>月次</td></tr>
+<tr><td>物販率</td><td>物販購入数 ÷ 総施術数</td><td>20%</td><td>月次</td></tr>
+<tr><td>新規→再来予約率</td><td>新規客の次回予約数 ÷ 新規来店数</td><td>50%</td><td>月次</td></tr>
+<tr><td>スタッフ別次回予約率</td><td>各スタッフの次回予約数 ÷ 施術数</td><td>個人目標</td><td>月次</td></tr>
+<tr><td>次回予約キャンセル率</td><td>キャンセル数 ÷ 次回予約総数</td><td>10%以下</td><td>月次</td></tr>
+</table>
+
+<h3>12-2. PDCAサイクル</h3>
+
+<table>
+<tr><th>サイクル</th><th>アクション</th><th>担当</th></tr>
+<tr><td><strong>Daily</strong></td><td>次回予約獲得数・物販数を記録</td><td>全スタッフ</td></tr>
+<tr><td><strong>Weekly</strong></td><td>週次集計→予約率の推移確認→改善共有</td><td>店長</td></tr>
+<tr><td><strong>Monthly</strong></td><td>月次レポート→スタッフ面談→インセンティブ精算→スクリプト改善</td><td>店長・エリアMGR</td></tr>
+<tr><td><strong>Quarterly</strong></td><td>全店比較分析→ベストプラクティス展開→特典/価格見直し</td><td>本部</td></tr>
+</table>
+
+
+<!-- ===== 出典一覧 ===== -->
+<h2 class="page-break">出典一覧</h2>
+
+<h3>Web記事・ブログ</h3>
+<table>
+<tr><th>#</th><th>タイトル</th><th>URL</th></tr>
+<tr><td>1</td><td>サロンにおける次回予約の取り方とは？（INFINITE）</td><td><a href="https://infinity-mobius.com/news/15410/">https://infinity-mobius.com/news/15410/</a></td></tr>
+<tr><td>2</td><td>サロンのお客様が自発的に次回予約をする仕組みとは？（アシスト）</td><td><a href="https://assist-all.co.jp/salon_column/20240923/">https://assist-all.co.jp/salon_column/20240923/</a></td></tr>
+<tr><td>3</td><td>【テンプレあり】美容サロンの次回予約のコツや伝え方（リザービア）</td><td><a href="https://rsvia.co.jp/column/conversation-technique/">https://rsvia.co.jp/column/conversation-technique/</a></td></tr>
+<tr><td>4</td><td>リピート率を上げる"次回予約の取り方"完全ガイド（山本明日香）</td><td><a href="https://note.com/eyelash_asuka/n/nec1c6e2e4bf6">https://note.com/eyelash_asuka/n/nec1c6e2e4bf6</a></td></tr>
+<tr><td>5</td><td>新規客をリピート顧客に変える次回予約の考え方（サロンジン）</td><td><a href="https://salonzine.com/next-reservation/">https://salonzine.com/next-reservation/</a></td></tr>
+<tr><td>6</td><td>カウンセリングでリピートに繋がる方法（幸せサロン育成塾）</td><td><a href="https://shiawasesalon.com/?p=4073">https://shiawasesalon.com/?p=4073</a></td></tr>
+<tr><td>7</td><td>リピート率80%以上のサロンがカウンセリングで聞いてること（幸せサロン育成塾）</td><td><a href="https://shiawasesalon.com/?p=11573">https://shiawasesalon.com/?p=11573</a></td></tr>
+<tr><td>8</td><td>お客様が次回予約を取る理由は値引き・特典より○○（幸せサロン育成塾）</td><td><a href="https://shiawasesalon.com/?p=27436">https://shiawasesalon.com/?p=27436</a></td></tr>
+<tr><td>9</td><td>次回予約の特典が値引きじゃダメなワケ（幸せサロン育成塾）</td><td><a href="https://shiawasesalon.com/?p=9079">https://shiawasesalon.com/?p=9079</a></td></tr>
+<tr><td>10</td><td>次回予約率100%に近づくカウンセリングのコツ（江利仁美）</td><td><a href="https://note.com/kabukita_pr/n/n30d4333cfeb6">https://note.com/kabukita_pr/n/n30d4333cfeb6</a></td></tr>
+<tr><td>11</td><td>来店頻度設計と次回予約術（Distinct Media）</td><td><a href="https://distinct.press/06/column/12352/">https://distinct.press/06/column/12352/</a></td></tr>
+<tr><td>12</td><td>脱NGトーク！契約率を上げるトーク例（フェース）</td><td><a href="https://faith-beautymanage.com/esthetic_salon_manage/effective_counseling.html">https://faith-beautymanage.com/esthetic_salon_manage/effective_counseling.html</a></td></tr>
+<tr><td>13</td><td>トークスクリプトとは？（フェース）</td><td><a href="https://faith-beautymanage.com/esthetic_salon_support/talk_script.html">https://faith-beautymanage.com/esthetic_salon_support/talk_script.html</a></td></tr>
+<tr><td>14</td><td>美容サロンのリピーターの作り方（リザービア）</td><td><a href="https://rsvia.co.jp/column/how-to-increase-repeaters/">https://rsvia.co.jp/column/how-to-increase-repeaters/</a></td></tr>
+<tr><td>15</td><td>サロンの次回予約特典の種類（タダリザーブ）</td><td><a href="https://tada-reserve.jp/blog/next-reservation/">https://tada-reserve.jp/blog/next-reservation/</a></td></tr>
+<tr><td>16</td><td>おすすめの来店サイクル（THE SALON Group）</td><td><a href="https://merseaco.jp/visit-cycle/">https://merseaco.jp/visit-cycle/</a></td></tr>
+<tr><td>17</td><td>まつ毛パーマの頻度（ロレインブロウ）</td><td><a href="https://lorraine-brow.co.jp/brow-lash/eyelash-perm-frequency/">https://lorraine-brow.co.jp/brow-lash/eyelash-perm-frequency/</a></td></tr>
+<tr><td>18</td><td>眉毛パーマの適切な頻度（B AFTER）</td><td><a href="https://b-after.co.jp/column/mayuge-pama-hindo/">https://b-after.co.jp/column/mayuge-pama-hindo/</a></td></tr>
+</table>
+
+<h3>社内ドキュメント</h3>
+<table>
+<tr><th>#</th><th>ソース</th><th>内容</th></tr>
+<tr><td>A</td><td>マネージャー作成 クロージングスクリプト</td><td>CEPNフレーム、EENフィードバック、90秒クロージング、アウト返し集、物販スクリプト</td></tr>
+<tr><td>B</td><td>「ホームケアは処方箋」コンセプト資料</td><td>施術×ホームケア×次回予約の三位一体設計</td></tr>
+<tr><td>C</td><td>新規様限定 物販価格表</td><td>ヴァージン&yen;2,000 / フェニックス&yen;3,300 / ラッシュアディクト&yen;10,000</td></tr>
+<tr><td>D</td><td>サロンコンサルタントAI ナレッジDB</td><td>各店舗の次回予約率データ、改善策</td></tr>
+<tr><td>E</td><td>シート編集要件定義書</td><td>再来の段階的定義、KPI設計</td></tr>
+<tr><td>F</td><td>研修カリキュラム</td><td>カウンセリング・クロージング研修項目</td></tr>
+</table>
+
+<hr>
+<p style="text-align: center; color: #888; font-size: 12px;">
+本マニュアルは、ネットワーク上の公開情報・社内ナレッジDB・マネージャー作成スクリプトを統合して作成されています。<br>
+SSIN STUDIO / most eyes / LUMISS 直営店舗向け<br>
+2026年3月3日 作成（v2.0）
+</p>
+
+</body>
+</html>
